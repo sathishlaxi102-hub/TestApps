@@ -1,6 +1,5 @@
 package com.sat.sathfeatureapplication.Presentation
 
-import android.R.attr.text
 import androidx.compose.runtime.getValue
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,12 +19,15 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.lazy.items
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sat.sathfeatureapplication.Data.ItemsViewModelFactory
+import com.sat.sathfeatureapplication.Data.Product
 import com.sat.sathfeatureapplication.Data.RetrofitInstance
 import com.sat.sathfeatureapplication.Domain.ProductRepository
 import com.sat.sathfeatureapplication.ui.theme.SathFeatureApplicationTheme
@@ -46,13 +48,14 @@ fun AppView(){
 
     val factory = ItemsViewModelFactory()
     val itemViewModel: ItemViewModel = viewModel (factory = factory)
-
-    val list  = listOf(1..20)
-
+    LaunchedEffect(Unit) {
+        itemViewModel.ProductsList()
+    }
+    val list: List<Product>  by itemViewModel.list.observeAsState(emptyList<Product>())
     Box(modifier = Modifier.fillMaxSize()){
         LazyColumn(modifier = Modifier.padding(20.dp)){
-            items(list.size) {
-                item -> Text(text = item.toString())
+            items(list) {
+                item -> Text(text = item.name)
             }
         }
     }

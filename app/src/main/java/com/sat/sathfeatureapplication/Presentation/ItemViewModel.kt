@@ -8,12 +8,12 @@ import com.sat.sathfeatureapplication.Domain.ProductRepository
 import retrofit2.Response
 
 class ItemViewModel(val repository: ProductRepository): ViewModel() {
-    private val listData = MutableLiveData<Response<List<Product>>>()
-    val list: LiveData<Response<List<Product>>> = listData
+    private val listData = MutableLiveData<List<Product>>()
+    val list: LiveData<List<Product>> = listData
     suspend fun ProductsList() {
         var result = repository.getProducts()
         if (result.isSuccessful){
-            listData.postValue(result.body() as Response<List<Product>>?)
+            listData.postValue(result.body())
         }
     }
 }
